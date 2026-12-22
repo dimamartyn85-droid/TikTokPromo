@@ -24,7 +24,7 @@ jobs:
         run: unzip -oq TikTokPromo-AndroidStudio.zip
 
       - name: Build APK
-        run: gradle -p TikTokPromo :app:assembleDebug
+        run: gradle :app:assembleDebug
 
       - name: Save APK
         uses: actions/upload-artifact@v4
