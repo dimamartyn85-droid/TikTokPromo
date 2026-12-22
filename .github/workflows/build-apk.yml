@@ -1,3 +1,4 @@
+
 name: Build TikTok Promo APK
 
 on:
@@ -23,11 +24,17 @@ jobs:
       - name: Extract project
         run: unzip -oq TikTokPromo-AndroidStudio.zip
 
+      - name: Find Android project
+        run: |
+          PROJECT_DIR=$(dirname "$(find . -name settings.gradle.kts -print -quit)")
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+          echo "Found project: $PROJECT_DIR"
+
       - name: Build APK
-        run: gradle :app:assembleDebug
+        run: gradle -p "$PROJECT_DIR" :app:assembleDebug
 
       - name: Save APK
         uses: actions/upload-artifact@v4
         with:
           name: TikTokPromo-APK
-          path: TikTokPromo/app/build/outputs/apk/debug/*.apk
+          path: '**/app/build/outputs/apk/debug/*.apk'
